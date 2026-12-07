@@ -17,6 +17,7 @@ Requires Node22.13 or newer. Install with `npm ci`, run `node scripts/setup-loca
 Deploy through Sites with D1 binding `DB`, R2 binding `BUCKET` and MCP capability enabled. Configure your own project identity using `hosting.example.json` as a reference for `.openai/hosting.json`. Keep that installation's credentials and runtime data outside this repository. The migration files define the schema; populate your own library through an authorized administrative/import workflow. The empty `catalog.json` and `pose-index.json` are placeholders for installation-specific catalog/reference metadata, so this source checkout is not a copy of the production library.
 
 ## Team access
+For a code entered once in ChatGPT, see [ACCESS-CODES.md](ACCESS-CODES.md). The Admin code-management page and API-key endpoint are implemented and tested locally, pending deployment.
 For the standard OAuth remote connection route and its remaining deployment requirements, see [REMOTE-MCP.md](REMOTE-MCP.md). This route is tested locally but is not yet configured or verified on the live service.
 
 Set server-side `TEAM_BOOTSTRAP_ADMINS` to a comma-separated list of initial Admin emails through Sites environment configuration. Sign in with ChatGPT, then use `/team` to manage Reviewer, Editor and Admin membership. Once membership is saved to D1, that record is authoritative. See [TEAM-ACCESS.md](TEAM-ACCESS.md).

@@ -1,11 +1,16 @@
 import handler from "vinext/server/fetch-handler";
 import { dashboard } from '../lib/dashboard/server.js';
 import { remoteMcp } from '../lib/dashboard/remote-mcp.js';
+import {accessCodeMcp,accessCodeAdmin} from '../lib/dashboard/access-codes.js';
+import accessCodesPage from '../lib/dashboard/access-codes-page.js';
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if(new URL(request.url).pathname==='/connections' && request.method==='GET') return new Response(accessCodesPage,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+    const codeResponse=await accessCodeMcp(request,env,dashboard) || await accessCodeAdmin(request,env);
+    if(codeResponse)return codeResponse;
     const remoteResponse = await remoteMcp(request, env, dashboard);
     if (remoteResponse) return remoteResponse;
     const dashboardResponse = await dashboard(request, env);
