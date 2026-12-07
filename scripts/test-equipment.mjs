@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {equipmentApi} from '../lib/dashboard/equipment.js';
 const sqlite=new DatabaseSync(':memory:');sqlite.exec("CREATE TABLE records(area TEXT,id TEXT,value TEXT,PRIMARY KEY(area,id));CREATE TABLE state(id TEXT PRIMARY KEY,revision INTEGER);INSERT INTO state VALUES('library',0);CREATE TABLE write_guard(id TEXT,valid INTEGER CHECK(valid=1));");
 const DB={withSession(){return this;},prepare(sql){const stmt=sqlite.prepare(sql);return {args:[],bind(...args){this.args=args;return this;},async first(){return stmt.get(...this.args)||null;},async all(){return {results:stmt.all(...this.args)};},async run(){return stmt.run(...this.args);},exec(){return stmt.run(...this.args);}};},async batch(statements){sqlite.exec('BEGIN');try{const results=statements.map(s=>s.exec());sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
-const env={DB,TEAM_BOOTSTRAP_ADMINS:'admin@example.com'};
+const objects=new Map();const env={DB,TEAM_BOOTSTRAP_ADMINS:'admin@example.com',BUCKET:{async put(key,bytes){objects.set(key,Buffer.from(bytes));}}};
 sqlite.prepare('INSERT INTO records VALUES(?,?,?)').run('settings','team-access',JSON.stringify({schema:1,revision:1,members:[{email:'admin@example.com',role:'admin'},{email:'review@example.com',role:'reviewer'},{email:'editor@example.com',role:'editor'}]}));
 async function call(body,email='admin@example.com',origin='https://test.example'){const r=await equipmentApi(new Request('https://test.example/api/equipment',{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(email?{'oai-authenticated-user-id':'user','oai-authenticated-user-email':email}:{}),...(origin?{Origin:origin}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);return {status:r.status,data:await r.json()};}
 assert.equal((await call(null,null)).status,401);
@@ -25,6 +25,12 @@ assert.equal((await call()).data.exercises[0].mapping_status,'reviewed');
 assert.equal((await call({action:'note',id:'barbell',expected:2,note:'Keep plates dark'},'admin@example.com','https://evil.example')).status,403);
 assert.equal((await call({action:'select',id:'barbell',expected:2,option_id:null})).status,200);
 assert.equal((await call()).data.equipment[0].status,'needs_review');
+const png=Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0]).toString('base64');
+assert.equal((await call({action:'upload-reference',id:'barbell',expected:3,option_id:'ref1',data:png},'review@example.com')).status,403);
+assert.equal((await call({action:'upload-reference',id:'barbell',expected:3,option_id:'ref1',data:Buffer.from('not an image').toString('base64')})).status,400);
+assert.equal((await call({action:'upload-reference',id:'barbell',expected:3,option_id:'ref1',data:png})).status,200);
+assert.equal(objects.size,1);const updated=(await call()).data.equipment[0];assert.match(updated.options[0].image_url,/^\/equipment-media\/[a-f0-9]{64}$/);assert.equal(updated.options[0].source_image_url,'https://example.com/bar.jpg');assert.equal(updated.selected_option_id,null);
+assert.equal((await call({action:'upload-reference',id:'barbell',expected:updated.revision,option_id:'ref1',data:png})).data.saved,0);
 assert(sqlite.prepare("SELECT count(*) AS n FROM records WHERE area='history'").get().n>=4);
 console.log('Equipment passed: real SQLite persistence, roles, reimport preservation, revisions, invalid options/tags, unapproval, origin and audit history.');
 if(process.argv[2]){const seed=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));for(let i=0;i<seed.records.length;i+=25){const r=await call({action:'import',records:seed.records.slice(i,i+25)});assert.equal(r.status,200,JSON.stringify(r));}for(const r of seed.records)assert(sqlite.prepare('SELECT value FROM records WHERE area=? AND id=?').get(r.area,r.value.id));console.log('Verified complete import artifact: '+seed.records.length+' records persisted.');}

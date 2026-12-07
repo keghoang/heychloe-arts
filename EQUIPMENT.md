@@ -1,6 +1,6 @@
 # Durable equipment review
 
-Implementation complete locally; deployment and first data import pending.
+Deployed in Site version110. Initial metadata and reference-image imports verified live.
 
 The `records` table now supports two additional logical areas:
 
@@ -15,6 +15,8 @@ The local import artifact is `../output/equipment-library-import.json`, prepared
 
 261 mappings have proposed reference IDs. The other 196 require classification or explicit bodyweight-only review. All mappings start as drafts. Existing recipe IDs and saved generation prompts are untouched. The generation pipeline still uses its existing recipe/reference system; wiring the new approved references into generation requires a separate explicit implementation and verified image imports.
 
-Reference photos currently remain source URLs in these records. R2 image ingestion is not implemented by this change; do not claim files were uploaded. The existing R2 store is available for a later import. The pending squat-bench replacement and missing reference coverage must be resolved during review rather than marking the old squat-box photo approved.
+Reference photos live in R2 as `equipment/<sha256>` and are served at `/equipment-media/<sha256>` with immutable caching. Each option stores `sha256`, bytes, MIME type and the original source-image URL alongside its hosted URL. Identical image bytes share one object. Admin image upload requires a current record revision and preserves selection/approval. Upload conflicts can leave an unreferenced hash object; no automatic deletion runs. Keep audit-linked files until a deliberate retention/garbage-collection workflow exists.
+
+Verified import:42 groups,457 draft mappings,15 approved equipment selections,81 reference options stored in81 unique R2 objects. Approval edits use an indexed single-record read; no-op edits do not write. Selection/note/tag history stores changed fields instead of duplicating full reference metadata. Initial imports retain complete provenance in audit history. The pending squat-bench replacement and missing coverage remain review work; the old squat-box reference is not silently approved.
 
 Tests: `node scripts/test-equipment.mjs` uses SQLite transactions and verifies persistence, revision conflicts, permissions, reimport safety and audit history.

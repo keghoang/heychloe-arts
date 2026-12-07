@@ -17,7 +17,7 @@ Requires Node22.13 or newer. Install with `npm ci`, run `node scripts/setup-loca
 Deploy through Sites with D1 binding `DB`, R2 binding `BUCKET` and MCP capability enabled. Configure your own project identity using `hosting.example.json` as a reference for `.openai/hosting.json`. Keep that installation's credentials and runtime data outside this repository. The migration files define the schema; populate your own library through an authorized administrative/import workflow. The empty `catalog.json` and `pose-index.json` are placeholders for installation-specific catalog/reference metadata, so this source checkout is not a copy of the production library.
 
 ## Team access
-For the durable equipment board, equipment records and exercise mappings, see [EQUIPMENT.md](EQUIPMENT.md). Deployment and initial import are pending.
+For the durable equipment board, equipment records and exercise mappings, see [EQUIPMENT.md](EQUIPMENT.md). The board and initial records/reference photos are live in Site version110.
 For a code entered once in ChatGPT, see [ACCESS-CODES.md](ACCESS-CODES.md). The Admin code-management page and API-key endpoint are implemented and tested locally, pending deployment.
 For the standard OAuth remote connection route and its remaining deployment requirements, see [REMOTE-MCP.md](REMOTE-MCP.md). This route is tested locally but is not yet configured or verified on the live service.
 
