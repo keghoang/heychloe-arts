@@ -9,6 +9,7 @@ async function token(changes = {}) {
 }
 const verify = (value,c) => verifyRemoteIdentity(value,c,publicKey);
 assert.equal((await verify(await token(),config)).email,'editor@example.com');
+assert.equal((await verify(await token({email:undefined,email_verified:undefined,'https://heychloe.app/email':'auth0@example.com','https://heychloe.app/email_verified':true}),config)).email,'auth0@example.com');
 for (const changes of [{aud:'other'},{iss:'https://other.example'},{exp:1},{email_verified:false},{scope:'openid'},{sub:''}]) {
   await assert.rejects(verify(await token(changes),config));
 }
