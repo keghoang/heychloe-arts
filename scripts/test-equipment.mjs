@@ -31,6 +31,11 @@ assert.equal((await call({action:'upload-reference',id:'barbell',expected:3,opti
 assert.equal((await call({action:'upload-reference',id:'barbell',expected:3,option_id:'ref1',data:png})).status,200);
 assert.equal(objects.size,1);const updated=(await call()).data.equipment[0];assert.match(updated.options[0].image_url,/^\/equipment-media\/[a-f0-9]{64}$/);assert.equal(updated.options[0].source_image_url,'https://example.com/bar.jpg');assert.equal(updated.selected_option_id,null);
 assert.equal((await call({action:'upload-reference',id:'barbell',expected:updated.revision,option_id:'ref1',data:png})).data.saved,0);
+const record={...updated,name:'Straight barbell',construction_rules:['One plate per end'],custom_metadata:{finish:'steel'},options:[...updated.options,{id:'ref2',name:'Alternate',image_url:'https://example.com/alternate.jpg'}]};
+assert.equal((await call({action:'save-record',area:'equipment',record,expected:updated.revision},'editor@example.com')).status,403);
+assert.equal((await call({action:'save-record',area:'equipment',record,expected:updated.revision})).status,200);
+assert.deepEqual((await call()).data.equipment[0].custom_metadata,{finish:'steel'});
+assert.equal((await call({action:'save-record',area:'equipment',record,expected:updated.revision})).status,409);
 assert(sqlite.prepare("SELECT count(*) AS n FROM records WHERE area='history'").get().n>=4);
 console.log('Equipment passed: real SQLite persistence, roles, reimport preservation, revisions, invalid options/tags, unapproval, origin and audit history.');
 if(process.argv[2]){const seed=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));for(let i=0;i<seed.records.length;i+=25){const r=await call({action:'import',records:seed.records.slice(i,i+25)});assert.equal(r.status,200,JSON.stringify(r));}for(const r of seed.records)assert(sqlite.prepare('SELECT value FROM records WHERE area=? AND id=?').get(r.area,r.value.id));console.log('Verified complete import artifact: '+seed.records.length+' records persisted.');}
