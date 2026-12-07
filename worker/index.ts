@@ -1,10 +1,13 @@
 import handler from "vinext/server/fetch-handler";
 import { dashboard } from '../lib/dashboard/server.js';
+import { remoteMcp } from '../lib/dashboard/remote-mcp.js';
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    const remoteResponse = await remoteMcp(request, env, dashboard);
+    if (remoteResponse) return remoteResponse;
     const dashboardResponse = await dashboard(request, env);
     if (dashboardResponse) return dashboardResponse;
     let binding = ctx.props?.CONNECTORS;
