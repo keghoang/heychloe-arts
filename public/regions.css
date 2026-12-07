@@ -1,0 +1,49 @@
+/* Krea-style annotation controls; canvas chrome deliberately contrasts with artwork. */
+#annotation-regions{position:absolute;inset:0;pointer-events:none;z-index:25}
+#pins{visibility:hidden}
+.annotation-region{position:absolute;border:1.5px solid white;box-shadow:0 0 0 1px #0005;pointer-events:auto;cursor:move;touch-action:none}
+.annotation-region:not(.active){border-color:#f52f98;box-shadow:none}
+.region-marker{position:absolute!important;left:-15px;top:-15px;width:31px;height:31px;min-height:0;padding:0!important;border:2px solid white!important;border-radius:50% 50% 50% 5px!important;background:#f52f98!important;color:white!important;font-size:14px;cursor:move;box-shadow:0 1px 3px #0003}
+.region-handle{position:absolute;width:17px;height:17px;min-height:0;padding:0!important;background:#252525!important;border:2px solid white!important;border-radius:2px!important;box-shadow:0 0 0 1px #0003;touch-action:none}
+.region-handle:before{content:'';position:absolute;inset:-9px}
+.region-handle.nw{left:-9px;top:-9px;cursor:nwse-resize}.region-handle.ne{right:-9px;top:-9px;cursor:nesw-resize}.region-handle.sw{left:-9px;bottom:-9px;cursor:nesw-resize}.region-handle.se{right:-9px;bottom:-9px;cursor:nwse-resize}
+.region-marker{z-index:2}.annotation-region:not(.active) .region-handle{display:none}
+.region-creating #preview{cursor:crosshair;touch-action:none}
+#annotation-bubble{position:fixed!important;width:440px;max-width:calc(100vw - 24px);padding:14px 12px 12px!important;background:#211816f5!important;color:white!important;border:0!important;border-radius:22px!important;box-shadow:0 12px 40px #0003!important;z-index:250;backdrop-filter:blur(16px)}
+#annotation-bubble[hidden]{display:none!important}
+#annotation-bubble #bubble-text{display:block;width:100%;min-height:52px;resize:none;background:transparent!important;color:#fff!important;border:0!important;outline:none;box-shadow:none;padding:0 2px;font:inherit;line-height:1.5}
+#bubble-text::placeholder{color:#b9abaa;opacity:1}
+.region-actions{display:flex;align-items:center;gap:10px;margin-top:8px}
+#annotation-bubble .region-actions button{min-height:36px;border:0;border-radius:999px;background:#302c2b;color:white;padding:7px 12px;cursor:pointer}
+#annotation-bubble [data-bubble-send],#annotation-bubble [data-bubble-send]:not(:disabled){background:#f52f98!important;color:white;width:40px;height:40px;font-size:20px;padding:0}
+#annotation-bubble [data-delete]{margin-left:auto;width:40px;height:40px;padding:0;font-size:20px}
+#annotation-bubble [data-bubble-close]{position:absolute;right:6px;top:-30px;background:#282828;border:0;border-radius:50%;width:24px;height:24px;color:white;padding:0;min-height:0}
+.region-reference-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#ccc}
+.region-error{font-size:12px;color:#ffb4cb;margin:8px 0 0}
+.note-history{margin-top:12px}.note-history>summary,.resolved-notes>summary{cursor:pointer;color:var(--ds-color-text-secondary);font-size:12px;padding:8px 0}
+.discussion .note{border:0;border-bottom:1px solid var(--ds-color-border-default,#ddd);border-radius:0;margin:0;padding:16px 0;box-shadow:none}
+.discussion .note-content{margin-left:0}.discussion .note-thread{margin-left:0;border-left:0;padding-left:0}.discussion .note-actions{border-top:0;padding-top:6px}.discussion .note-reference{margin:8px 0}.discussion .note-result-card{border-width:1px;box-shadow:none}
+.discussion .note-filters{display:none}.discussion #note-search{margin-bottom:4px}.resolved-notes{margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.region-marker,.region-handle{transition:background-color 120ms}.region-handle:hover{background:#f52f98!important}}
+
+#annotation-bubble .region-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;font-size:13px;line-height:1}
+#annotation-bubble [data-bubble-send],#annotation-bubble [data-delete]{min-width:40px!important;max-width:40px!important;width:40px!important;flex:0 0 40px;border-radius:50%!important}
+#annotation-bubble #bubble-text{font-size:16px!important}
+#annotation-entry,.canvas-readout>button{display:inline-flex;gap:6px;align-items:center}
+.playing-preview #annotation-regions{visibility:hidden}
+.note-references{display:flex;gap:6px;margin:8px 0}.note-references img{width:48px;height:48px;object-fit:contain;border:1px solid #ddd;border-radius:6px}
+
+.region-mentions{position:absolute;left:12px;right:12px;bottom:100%;background:#282422;padding:8px;border-radius:12px}.region-mentions button{display:block;width:100%;text-align:left;background:transparent;color:white;border:0;padding:8px}.region-mentions button:hover{background:#444}
+.canvas-readout>span:first-child{white-space:nowrap;flex-shrink:0}.canvas-readout>button svg{flex-shrink:0}
+
+/* Shared note layout no longer uses the old indented thread offsets. */
+.discussion .note-request-actions,.discussion .note-actions,.discussion .note-review-actions{margin-left:0;margin-right:0}
+.discussion .note-actions{justify-content:flex-start;flex-wrap:wrap;margin-top:10px;padding-top:4px}
+.discussion .note-secondary-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:0}
+.discussion .note-request-actions{margin-top:10px;margin-bottom:10px}
+.drawing-tools{box-sizing:border-box;width:100%;min-width:0}
+.drawing-tools[hidden]{display:none!important}
+.drawing-session-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.drawing-tools #ink-save{display:inline-flex;width:auto;white-space:nowrap;padding:6px 10px;font:inherit}
+.drawing-tools #ink-close{font-size:22px;line-height:1}
+#library:not(.gallery-layout) #workspace .preview-stage{width:100%;max-height:none;min-height:0;box-sizing:border-box}

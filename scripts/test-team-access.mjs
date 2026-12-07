@@ -1,0 +1,63 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {teamAccess,requireRole,apiRole,updateTeam} from '../lib/dashboard/team-access.js';
+
+const rows=new Map();let revision=0;
+const DB={withSession(){return this;},prepare(sql){return{sql,args:[],bind(...args){this.args=args;return this;},async first(){if(sql.includes('SELECT revision'))return{revision};const v=rows.get(this.args.join('/'));return v?{value:JSON.stringify(v)}:null;},async all(){return{results:[...rows].filter(([key])=>this.args.includes(key.split('/')[0])).map(([key,value])=>({area:key.split('/')[0],id:key.slice(key.indexOf('/')+1),value:JSON.stringify(value)}))};}};},async batch(statements){const next=new Map(rows);let nextRevision=revision;for(const s of statements){if(s.sql.startsWith('UPDATE state')){if(s.args[0]!==revision)throw Error('concurrent_write');nextRevision++;}if(s.sql.startsWith('INSERT INTO records'))next.set(s.args[0]+'/'+s.args[1],JSON.parse(s.args[2]));}rows.clear();for(const [k,v]of next)rows.set(k,v);revision=nextRevision;}};
+const BUCKET={async put(){throw Error('Unexpected artwork upload');},async delete(){},async get(){return null;}};
+const env={DB,BUCKET,TEAM_BOOTSTRAP_ADMINS:'owner@example.com,second-admin@example.com'};
+const headers=email=>({'Content-Type':'application/json','oai-authenticated-user-id':'site-user-'+email,'oai-authenticated-user-email':email,'oai-authenticated-user-full-name':email});
+const sourceURL=name=>JSON.stringify(new URL('../lib/dashboard/'+name+'.js',import.meta.url).href);
+const data=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const business=(await fs.readFile(new URL('../lib/dashboard/business.js',import.meta.url),'utf8')).replace("import catalog from './catalog.json';",'const catalog=[];');
+let source=await fs.readFile(new URL('../lib/dashboard/server.js',import.meta.url),'utf8');
+source=source.replace("'./business.js'",JSON.stringify(data(business)));
+for(const name of ['interface','agent-mcp','margin-check','review-ui','team-access','team-page'])source=source.replace("'./"+name+".js'",sourceURL(name));
+const {dashboard}=await import(data(source));
+async function request(path,{email,body,method=body?'POST':'GET',origin}={}){
+ const response=await dashboard(new Request('https://test.example'+path,{method,headers:{...(email?headers(email):{'Content-Type':'application/json'}),...(origin?{Origin:origin}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+ return{status:response.status,body:await response.json()};
+}
+const mcp=(name,args,email)=>request('/mcp',{email,body:{jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}}});
+const admin='owner@example.com',other='second-admin@example.com';
+assert.equal((await request('/api/access')).body.role,null);
+assert.equal((await request('/api/assets')).status,401);
+assert.equal((await request('/api/assets',{email:'stranger@example.com'})).status,403);
+assert.equal((await request('/api/team',{email:other})).status,200);
+assert.equal((await request('/api/access',{email:'SECOND-ADMIN@EXAMPLE.COM'})).body.role,'admin');
+assert.equal((await request('/api/access',{email:other})).body.can_admin,true);
+assert.equal((await request('/api/settings',{email:other})).status,200);
+assert.equal((await mcp('read_art_team',{},other)).body.result.isError,false);
+assert.equal((await request('/api/team',{email:admin,origin:'https://evil.example',body:{expected:0,email:'x@example.com',role:'admin'}})).status,403);
+let team=(await request('/api/team',{email:other,body:{expected:0,email:'review@example.com',role:'reviewer'}})).body;
+assert.equal(team.revision,1);assert(rows.has('settings/team-access'));
+assert.equal((await request('/api/team',{email:admin,body:{expected:0,email:'wrong@example.com',role:'admin'}})).status,409);
+assert.equal((await request('/api/team',{email:'review@example.com'})).status,403);
+assert.equal((await request('/api/assets',{email:'review@example.com'})).status,200);
+assert.equal((await request('/api/settings',{email:'review@example.com',body:{}})).status,403);
+assert.equal((await request('/api/review/save-pose-prompt',{email:'review@example.com',body:{}})).status,403);
+assert.equal((await request('/api/agent/queue',{email:'review@example.com'})).status,403);
+assert.equal((await mcp('set_art_team_member',{expected:1,email:'stranger@example.com',role:'admin'},'review@example.com')).body.result.isError,true);
+assert.equal((await mcp('read_art_review',{},'stranger@example.com')).body.result.isError,true);
+team=(await mcp('set_art_team_member',{expected:1,email:'edit@example.com',role:'editor'},other)).body.result.structuredContent;
+assert.equal(team.revision,2);assert.equal((await request('/api/access',{email:'edit@example.com'})).body.can_edit,true);
+assert.equal((await request('/api/agent/queue',{email:'edit@example.com'})).status,200);
+assert.equal((await request('/api/settings',{email:'edit@example.com',body:{}})).status,403);
+// Legacy connector worker actions must forward identity to the same authorized API.
+assert.equal((await mcp('list_queued_notes',{},'edit@example.com')).body.result.isError,false);
+team=(await request('/api/team',{email:other,body:{expected:2,email:'edit@example.com',role:'remove'}})).body;
+assert.equal((await request('/api/agent/queue',{email:'edit@example.com'})).status,403);
+assert.equal((await mcp('list_queued_notes',{},'edit@example.com')).body.result.isError,true);
+const access=await teamAccess(new Request('https://test.example',{headers:headers(other)}),env);
+assert.throws(()=>updateTeam(access,{expected:team.revision,email:'x@example.com',role:'owner'}),/valid email and role/);
+assert.throws(()=>updateTeam({...access,team:{schema:1,revision:3,members:[{email:other,role:'admin'}]}},{expected:3,email:other,role:'remove'}),/at least one Admin/);
+const noIdentity=await teamAccess(new Request('https://test.example',{headers:{'oai-authenticated-user-email':other}}),env);
+assert.throws(()=>requireRole(noIdentity,'admin'),/Sign in/);
+assert.equal(apiRole('/api/review/approve','POST'),'reviewer');
+assert.equal(apiRole('/api/review/queue-generation','POST'),'editor');
+assert.equal(apiRole('/api/settings/artwork','POST'),'admin');
+// No role escalation through attacker-controlled body metadata.
+assert.equal((await request('/api/team',{email:'review@example.com',body:{expected:team.revision,email:'review@example.com',role:'admin',author:other}})).status,403);
+const isolated=await teamAccess(new Request('https://test.example',{headers:headers(other)}),{...env,DB:{prepare(){return{bind(){return this;},async first(){return null;}};}},TEAM_BOOTSTRAP_ADMINS:''});
+assert.throws(()=>requireRole(isolated),/not a member/);
+console.log('Team access passed: configured Admin, persisted grants, Reviewer/Editor/Admin boundaries, API + MCP parity, worker identity forwarding, revocation, conflicts, last-Admin protection, origin checks, anonymous/nonmember data API denial and no implicit first-user admin.');

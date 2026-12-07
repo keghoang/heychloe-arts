@@ -1,0 +1,434 @@
+<div id="simple-review-options" class="viz-dotted-background" aria-label="Review with thumbnail controls">
+
+
+
+
+
+
+<section><div class="mock" data-layout="strip" data-placement="compact-left" data-controls="corners"></div></section>
+
+
+<style>
+#simple-review-options .mock{--paper:light-dark(#fafafa,#202122);--line:light-dark(#dcdcdc,#414345);--soft:light-dark(#ededed,#303234);--ink:light-dark(#252525,#ededed);--muted:light-dark(#666,#b5b5b5);--green:light-dark(#216a3c,#92d9ac);--greenbg:light-dark(#d3e6d9,#24412e);--orange:light-dark(#a65016,#ffb784);--orangebg:light-dark(#ffebd9,#48301f);--blue:light-dark(#306aab,#a2caff);--bluebg:light-dark(#e2edff,#293d56);font:14px Arial,sans-serif;color:var(--ink);max-width:700px;margin:18px auto;min-height:590px}
+#simple-review-options *{box-sizing:border-box}#simple-review-options [hidden]{display:none!important}
+#simple-review-options .window{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+#simple-review-options button,#simple-review-options select,#simple-review-options textarea{font:inherit;color:inherit}
+#simple-review-options button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:8px 12px}#simple-review-options button:disabled{opacity:.3}
+#simple-review-options .brandbar{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}#simple-review-options .brand{font-weight:600}#simple-review-options .type{margin-left:auto;margin-right:48px;background:var(--soft);border:0;padding:6px 10px;border-radius:7px;font-size:12px}
+#simple-review-options .heading{padding:16px 18px 12px;display:flex;align-items:center;gap:10px}#simple-review-options .exercise{font-size:19px;font-weight:600;max-width:65%;border:0;background:transparent;padding:0;min-width:0}#simple-review-options .nav{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:12px}#simple-review-options .nav button{padding:5px;border:0}
+#simple-review-options .switchline{display:flex;align-items:center;gap:10px;padding:0 18px 12px}#simple-review-options .status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#simple-review-options .circle{position:relative;border:0;border-radius:50%;width:34px;height:34px;padding:0;background:var(--soft);color:var(--muted);font-size:14px;font-weight:600}#simple-review-options .circle[aria-pressed=true]{outline:1px solid currentColor;outline-offset:3px}#simple-review-options .circle[data-status=approved]{background:var(--greenbg);color:var(--green)}#simple-review-options .circle[data-status=changes]{background:var(--orangebg);color:var(--orange)}#simple-review-options .circle[data-status=updated]{background:var(--bluebg);color:var(--blue)}#simple-review-options .mark{position:absolute;right:-4px;bottom:-3px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--paper)}#simple-review-options .mark svg{width:12px;height:12px}
+#simple-review-options .canvas{position:relative;aspect-ratio:3/2;background:white;overflow:hidden;border-radius:8px;border:1px solid var(--line)}#simple-review-options .canvas img{height:100%;width:100%;object-fit:contain;display:block}#simple-review-options .empty{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;color:#777;font-size:13px}#simple-review-options .empty svg{margin:auto}
+#simple-review-options .single{padding:0 18px}#simple-review-options .floating{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--paper);opacity:.5;border:1px solid var(--line);padding:6px 9px}#simple-review-options .floating:hover{opacity:1}
+#simple-review-options .actions{display:flex;gap:9px;padding:14px 0}#simple-review-options .actions button{flex:1;padding:12px 8px;font-weight:500}#simple-review-options .yes{background:light-dark(#287d49,#83cfa1);color:light-dark(#fff,#163422);border-color:transparent}#simple-review-options .no{background:var(--orangebg);color:var(--orange);border-color:transparent}
+#simple-review-options .reason{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;padding:10px}#simple-review-options textarea{border:0;background:transparent;width:100%;height:44px;resize:vertical;font-size:15px}#simple-review-options .reason-foot{display:flex;justify-content:flex-end;gap:8px}#simple-review-options .reason-foot button{font-size:12px;padding:6px 10px}
+#simple-review-options .saved{font-size:12px;color:var(--muted);padding-bottom:10px;line-height:1.5}#simple-review-options .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 18px 14px}#simple-review-options .tile{padding:4px;display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid transparent}#simple-review-options .tile[aria-current=true]{background:var(--soft);border-color:var(--line)}#simple-review-options .tile img{width:100%;height:45px;object-fit:contain;background:white;border-radius:4px}#simple-review-options .tile-label{font-size:11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#simple-review-options .tile-state{display:flex;gap:4px;height:12px}#simple-review-options .tile-state svg{width:11px;height:11px}
+#simple-review-options [data-s=approved]{color:var(--green)}#simple-review-options [data-s=changes]{color:var(--orange)}#simple-review-options [data-s=updated]{color:var(--blue)}#simple-review-options [data-s=unreviewed],#simple-review-options [data-s=missing]{color:var(--muted)}
+#simple-review-options .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}#simple-review-options .pair .switchline{padding:0 2px 12px}#simple-review-options .pair .canvas{aspect-ratio:1/1}#simple-review-options .pair .actions{gap:6px}#simple-review-options .pair .actions button{font-size:12px;padding:11px 5px}#simple-review-options .bottom{padding:11px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}#simple-review-options .bottom button{border:0;padding:0;font-size:11px}#simple-review-options .detail{padding:0 18px 14px;font-size:12px;color:var(--muted)}
+@media(max-width:480px){#simple-review-options .mock{margin:8px 0;min-height:570px}#simple-review-options .brandbar{padding:12px}#simple-review-options .heading{padding:14px 12px 12px}#simple-review-options .single,#simple-review-options .pair{padding:0 12px}#simple-review-options .exercise{font-size:17px}#simple-review-options .pair{gap:8px}#simple-review-options .pair .status{font-size:10px}#simple-review-options .pair .switchline{gap:4px}#simple-review-options .pair .actions{flex-direction:column}#simple-review-options .rail{padding:0 12px 12px;gap:4px}}
+</style><style>
+#simple-review-options button.action-pending{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:wait;opacity:.8}
+#simple-review-options button.action-pending>span:not(.action-spinner){overflow:hidden;text-overflow:ellipsis}
+#simple-review-options button.action-pending .action-spinner{display:inline-block!important;width:14px;height:14px;flex:0 0 14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:review-action-spin .7s linear infinite}
+@keyframes review-action-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#simple-review-options button.action-pending .action-spinner{animation:none}}
+</style>
+<style>
+#simple-review-options .mock{min-height:760px}
+#simple-review-options .window{display:flex;flex-direction:column}
+#simple-review-options .search-area{padding:14px 18px 12px;position:relative;z-index:4}
+#simple-review-options .search-box{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:var(--soft);color:var(--muted)}
+#simple-review-options .search-box input{font:inherit;border:0;background:transparent;color:var(--ink);min-width:0;flex:1;outline:none}
+#simple-review-options kbd{font:11px Arial,sans-serif;opacity:.7}
+#simple-review-options .search-results{position:absolute;left:18px;right:18px;top:calc(100% - 8px);border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px;box-shadow:0 6px 20px #0002}
+#simple-review-options .search-results button{display:flex;width:100%;justify-content:flex-start;border:0;text-align:left;padding:9px}
+#simple-review-options .search-results button:hover{background:var(--soft)}
+#simple-review-options .exercise-name{font-size:19px;font-weight:600;margin:0;min-width:0}
+#simple-review-options .view-toggle{display:flex;gap:2px;background:var(--soft);border-radius:8px;padding:3px;margin-left:8px}
+#simple-review-options .view-toggle button{border:0;padding:6px 8px}#simple-review-options .view-toggle button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 2px #0002}
+#simple-review-options .single .frame{position:relative}#simple-review-options .single .switchline{padding:0 0 8px;min-height:22px}#simple-review-options .single .switchline .circle{display:none}
+#simple-review-options .single .status{margin-left:0}
+#simple-review-options .frame-dock{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:13px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;opacity:.5}
+#simple-review-options .frame-dock:hover,#simple-review-options .frame-dock:focus-within{opacity:1}
+#simple-review-options .circle{width:29px;height:29px;font-size:12px}
+#simple-review-options .canvas{aspect-ratio:3/2}
+#simple-review-options .pair .canvas{aspect-ratio:3/2}#simple-review-options .pair .status{font-size:11px}
+#simple-review-options .pair .frame-dock{display:none}
+#simple-review-options .rail{padding-bottom:6px}
+#simple-review-options .heading{padding-top:12px}
+#simple-review-options .tile-state{gap:9px;height:26px}#simple-review-options .tiny-frame{position:relative;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--soft);font-size:10px}
+#simple-review-options .tiny-frame[data-s=approved]{background:var(--greenbg)}#simple-review-options .tiny-frame[data-s=changes]{background:var(--orangebg)}#simple-review-options .tiny-frame[data-s=updated]{background:var(--bluebg)}
+#simple-review-options .tiny-frame svg{position:absolute;right:-3px;bottom:-2px;width:10px;height:10px;background:var(--paper);border-radius:50%}
+#simple-review-options [data-placement=bottom] .rail{order:5;padding-top:10px;padding-bottom:14px;border-top:1px solid var(--line)}#simple-review-options [data-placement=bottom] .bottom{order:6}#simple-review-options [data-placement=bottom] .detail{order:7}
+#simple-review-options [data-placement=side] .window{display:grid;grid-template-columns:112px minmax(0,1fr)}#simple-review-options [data-placement=side] .brandbar,#simple-review-options [data-placement=side] .search-area,#simple-review-options [data-placement=side] .bottom,#simple-review-options [data-placement=side] .detail{grid-column:1/-1}
+#simple-review-options [data-placement=side] .rail{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;padding:0 8px 12px 12px;border-right:1px solid var(--line);gap:5px}#simple-review-options [data-placement=side] .heading,#simple-review-options [data-placement=side] .content{grid-column:2}#simple-review-options [data-placement=side] .tile img{height:36px}#simple-review-options [data-placement=side] .tile-label{max-width:82px}#simple-review-options [data-placement=side] .tile-state{height:22px}
+#simple-review-options [data-placement=compact] .rail{gap:3px}#simple-review-options [data-placement=compact] .tile{display:grid;grid-template-columns:35px minmax(0,1fr);padding:5px;gap:4px}#simple-review-options [data-placement=compact] .tile img{width:35px;height:40px;grid-row:1/3}#simple-review-options [data-placement=compact] .tile-label{font-size:10px;text-align:left}#simple-review-options [data-placement=compact] .tiny-frame{width:18px;height:18px}#simple-review-options [data-placement=compact] .tile-state{height:20px;gap:6px}
+#simple-review-options [data-placement=dock] .rail{order:5;padding-top:10px;padding-bottom:14px}#simple-review-options [data-placement=dock] .bottom{order:6}#simple-review-options [data-placement=dock] .detail{order:7}#simple-review-options [data-placement=dock] .frame-dock{left:auto;right:12px;transform:none}#simple-review-options [data-placement=dock] .view-toggle{position:absolute;bottom:12px;left:12px;z-index:2;margin:0;border:1px solid var(--line);background:var(--paper);opacity:.5}#simple-review-options [data-placement=dock] .view-toggle:hover{opacity:1}
+@media(max-width:520px){#simple-review-options .mock{min-height:700px}#simple-review-options .heading{flex-wrap:wrap;gap:6px}#simple-review-options .nav{gap:4px}#simple-review-options .exercise-name{font-size:16px}#simple-review-options .view-toggle{margin-left:0}#simple-review-options .search-area{padding:12px}#simple-review-options [data-placement=side] .window{grid-template-columns:80px minmax(0,1fr)}#simple-review-options [data-placement=side] .rail{padding:0 4px 8px}#simple-review-options [data-placement=side] .tile-label{max-width:63px}#simple-review-options [data-placement=side] .heading{padding:10px 8px}#simple-review-options [data-placement=side] .single,#simple-review-options [data-placement=side] .pair{padding:0 8px}#simple-review-options [data-placement=side] .actions{flex-direction:column}#simple-review-options [data-placement=compact] .tile{display:flex;flex-direction:column}#simple-review-options [data-placement=compact] .tile img{width:100%;height:32px}}
+</style>
+<template id="review-option-template">
+
+
+<style>
+#simple-review-options .mock{min-height:740px}
+#simple-review-options [data-placement=compact-left] .window{grid-template-columns:200px minmax(0,1fr)}
+#simple-review-options [data-placement=compact-left] .tile{grid-template-columns:43px minmax(0,1fr);gap:8px;padding:10px 7px;min-height:79px}
+#simple-review-options [data-placement=compact-left] .tile img{width:43px;height:48px}
+#simple-review-options [data-placement=compact-left] .tile-label{font-size:12px;line-height:1.3;white-space:normal;text-overflow:clip;text-align:left;max-width:none}
+#simple-review-options [data-placement=compact-left] .tile-state{height:30px;gap:12px;padding-top:2px}
+#simple-review-options .tiny-frame{width:27px;height:27px;font-size:12px;font-weight:600}
+#simple-review-options .tiny-frame svg{width:12px;height:12px;right:-4px;bottom:-2px;border:2px solid var(--paper);box-sizing:content-box}
+#simple-review-options .viewer-controls{display:flex;align-items:center;gap:12px;padding:9px 0 12px;min-height:49px}
+#simple-review-options .viewer-controls .view-toggle{position:static;margin:0 0 0 auto;opacity:1}
+#simple-review-options .viewer-controls .frame-dock{position:static;transform:none;border:0;background:transparent;padding:0;opacity:1;gap:12px}
+#simple-review-options .viewer-controls .play-pair{border-left:0;border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin:0}
+#simple-review-options .viewer-controls .circle{width:30px;height:30px}
+#simple-review-options [data-controls=below] .viewer-controls{padding:13px 0 5px}
+#simple-review-options [data-controls=floating] .viewer-controls{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 12px;z-index:3;opacity:.5;gap:13px;width:max-content;min-height:0}
+#simple-review-options [data-controls=floating] .viewer-controls:hover,#simple-review-options [data-controls=floating] .viewer-controls:focus-within{opacity:1}
+#simple-review-options [data-controls=floating] .viewer-controls .view-toggle{margin-left:0}
+#simple-review-options .content.pair{position:relative;padding-top:55px}
+#simple-review-options .content.pair>.viewer-controls{position:absolute;top:0;left:18px;right:18px;bottom:auto;transform:none;width:auto;background:transparent;border:0;opacity:1;padding:0 0 10px}
+#simple-review-options .inline-note{position:absolute;width:min(290px,calc(100% - 20px));min-height:105px;background:#241e21;color:#eee;border:0;border-radius:15px;padding:12px;box-shadow:0 5px 20px #0003;z-index:5;margin:0;cursor:default}
+#simple-review-options .inline-note textarea{height:42px;min-height:42px;max-height:90px;resize:none;font:14px/1.45 Arial,sans-serif;color:#f5f0f2;outline:none;border:0;box-shadow:none;background:transparent;caret-color:#fff;padding:0}
+#simple-review-options .inline-note textarea::placeholder{color:#b7aeb3}
+#simple-review-options .inline-note .reason-foot{gap:9px;margin-top:7px}
+#simple-review-options .inline-note .reason-foot button{padding:0;width:30px;height:30px;border-radius:50%;border:0;background:#363234;color:#eee}
+#simple-review-options .inline-note .reason-foot button[type=submit]{background:#ef3193;color:white}
+#simple-review-options .inline-note .reason-foot svg{width:15px;height:15px}
+#simple-review-options .annotation-tools{display:none}
+#simple-review-options .note-region{border-color:#eee;background:#ffffff05;box-shadow:0 0 0 1px #4445}
+#simple-review-options .note-region.point{box-shadow:none}
+#simple-review-options .corner{border-color:white;background:#454545;border-radius:1px;width:9px;height:9px}
+@media(max-width:600px){#simple-review-options [data-placement=compact-left] .window{grid-template-columns:122px minmax(0,1fr)}#simple-review-options [data-placement=compact-left] .tile{display:flex;align-items:flex-start;padding:8px;min-height:99px;gap:6px}#simple-review-options [data-placement=compact-left] .tile img{display:none}#simple-review-options [data-placement=compact-left] .tile-label{font-size:12px;max-width:100%}#simple-review-options .tiny-frame{width:26px;height:26px}#simple-review-options .viewer-controls{gap:8px}#simple-review-options .viewer-controls .frame-dock{gap:9px}#simple-review-options .viewer-controls .view-toggle button{padding:5px}#simple-review-options .inline-note{min-height:92px;padding:10px}#simple-review-options .inline-note textarea{font-size:14px}#simple-review-options [data-controls=floating] .viewer-controls{gap:7px;padding:7px}}
+</style>
+<style>
+#simple-review-options .mock{max-width:900px;min-height:0}
+#simple-review-options [data-placement=compact-left] .window{display:grid;grid-template-columns:155px minmax(0,1fr)}
+#simple-review-options [data-placement=compact-left] .brandbar,#simple-review-options [data-placement=compact-left] .search-area,#simple-review-options [data-placement=compact-left] .bottom,#simple-review-options [data-placement=compact-left] .detail{grid-column:1/-1}
+#simple-review-options [data-placement=compact-left] .rail{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;padding:0 8px 12px 12px;border-right:1px solid var(--line);gap:5px}
+#simple-review-options [data-placement=compact-left] .heading,#simple-review-options [data-placement=compact-left] .content{grid-column:2}
+#simple-review-options [data-placement=compact-left] .tile{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px;padding:7px 5px;text-align:left}
+#simple-review-options [data-placement=compact-left] .tile img{width:38px;height:42px;grid-row:1/3}
+#simple-review-options [data-placement=compact-left] .tile-label{font-size:11px}
+#simple-review-options [data-placement=compact-left] .tile-state{height:22px;gap:7px}
+#simple-review-options .play-pair{border:0;padding:6px 8px;border-left:1px solid var(--line);border-radius:0;margin-left:2px}
+#simple-review-options .pair-play{margin-left:auto;border:1px solid var(--line);border-radius:8px}
+#simple-review-options .canvas.annotating{touch-action:none;cursor:crosshair}
+#simple-review-options .annotation-tools{position:absolute;top:10px;right:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;gap:4px;z-index:3}
+#simple-review-options .annotation-tools button{border:0;padding:5px 7px}
+#simple-review-options .annotation-tools button[aria-pressed=true]{background:var(--soft)}
+#simple-review-options .note-region{position:absolute;border:1px solid #ed3291;background:#ed32910a;z-index:2;cursor:move}
+#simple-review-options .note-region .pin{position:absolute;top:-12px;left:-12px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#ed3291;color:white;font-size:11px}
+#simple-review-options .note-region.point{border:0;background:transparent}
+#simple-review-options .corner{position:absolute;width:8px;height:8px;border:1px solid #ed3291;background:var(--paper);padding:0;border-radius:1px}
+#simple-review-options .corner[data-corner=nw]{top:-4px;left:-4px;cursor:nwse-resize}#simple-review-options .corner[data-corner=ne]{top:-4px;right:-4px;cursor:nesw-resize}#simple-review-options .corner[data-corner=sw]{bottom:-4px;left:-4px;cursor:nesw-resize}#simple-review-options .corner[data-corner=se]{bottom:-4px;right:-4px;cursor:nwse-resize}
+@media(max-width:560px){#simple-review-options [data-placement=compact-left] .window{grid-template-columns:96px minmax(0,1fr)}#simple-review-options [data-placement=compact-left] .rail{padding:0 4px 8px}#simple-review-options [data-placement=compact-left] .tile{display:flex;flex-direction:column;gap:4px}#simple-review-options [data-placement=compact-left] .tile img{width:100%;height:32px}#simple-review-options [data-placement=compact-left] .tile-label{max-width:78px;font-size:10px}#simple-review-options .heading{padding:10px 8px}#simple-review-options .content{padding:0 8px}#simple-review-options .actions{flex-direction:column}#simple-review-options .frame-dock{gap:8px;padding:6px 8px}#simple-review-options .exercise-name{font-size:15px}}
+</style>
+<div class="window"><header class="brandbar"><span class="brand">Hey, Chloe</span><select class="type" aria-label="Artwork type"><option>Poses</option><option>Character</option></select></header>
+<div class="search-area"><label class="search-box"><i data-lucide="search" aria-hidden="true"></i><input type="search" placeholder="Search exercises…" aria-label="Search exercises" autocomplete="off"><kbd>/</kbd></label><div class="search-results" hidden></div></div>
+<div class="rail" hidden></div><div class="heading"><select class="exercise" aria-label="Jump to exercise" hidden></select><div class="exercise-identity"><h2 class="exercise-name">Air Bike</h2><div class="frame-status-pills" aria-label="Frame status"></div></div><div class="nav"><button class="prev cursor-interaction" aria-label="Previous exercise"><i data-lucide="chevron-left" aria-hidden="true"></i></button><span class="count">1 / 5</span><button class="next cursor-interaction" aria-label="Next exercise"><i data-lucide="chevron-right" aria-hidden="true"></i></button></div></div><div class="content"></div><section class="note-history" aria-label="Note history"></section><footer class="bottom"><span></span><button class="details cursor-interaction">Details</button></footer><div class="detail" hidden>Choose an option to update the viewer. Approve each frame when ready. Four generated alternatives belong to one version.</div></div>
+<style>
+#simple-review-options [data-placement=compact-left] .window{grid-template-columns:208px minmax(0,1fr)}
+#simple-review-options [data-placement=compact-left] .rail{padding:0 9px 12px;gap:7px;align-self:start;min-width:0}
+#simple-review-options [data-placement=compact-left] .tile{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:32px 32px;column-gap:10px;row-gap:5px;width:100%;height:87px;min-height:87px;padding:8px;align-items:center;justify-items:start;text-align:left}
+#simple-review-options [data-placement=compact-left] .tile img{display:block;width:46px;height:52px;object-fit:contain;grid-row:1/3;align-self:center;flex-shrink:0}
+#simple-review-options [data-placement=compact-left] .tile-label{font:500 12px/16px Arial,sans-serif;white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;align-self:center}
+#simple-review-options [data-placement=compact-left] .tile-state{display:flex;height:30px;gap:15px;padding:0;align-items:center}
+#simple-review-options .tile-state .tiny-frame{position:relative;width:27px;height:27px;min-width:27px;display:grid;place-items:center;font:600 12px/1 Arial,sans-serif;border-radius:50%}
+#simple-review-options .tile-state .side-mark{position:absolute;right:-5px;bottom:-3px;display:grid;place-items:center;width:13px;height:13px;background:var(--paper);border:1px solid var(--paper);border-radius:50%}
+#simple-review-options .tile-state .side-mark svg{position:static!important;width:9px!important;height:9px!important;border:0!important;border-radius:0;background:transparent;display:block;stroke-width:2}
+@media(max-width:600px){#simple-review-options [data-placement=compact-left] .window{grid-template-columns:136px minmax(0,1fr)}#simple-review-options [data-placement=compact-left] .rail{padding:0 6px 10px;gap:6px}#simple-review-options [data-placement=compact-left] .tile{grid-template-columns:minmax(0,1fr);grid-template-rows:32px 30px;height:83px;min-height:83px;padding:8px;gap:5px}#simple-review-options [data-placement=compact-left] .tile img{display:none}#simple-review-options [data-placement=compact-left] .tile-label{font-size:12px;max-width:100%}#simple-review-options [data-placement=compact-left] .tile-state{gap:16px}}
+</style>
+<style>
+#simple-review-options .mock{min-height:0}
+#simple-review-options .heading{min-height:65px;flex-wrap:wrap}
+#simple-review-options .exercise-name{font-size:18px}
+#simple-review-options .content.single,#simple-review-options .content.pair{padding:0 18px;position:relative;align-items:start}
+#simple-review-options .content .canvas{height:360px;aspect-ratio:auto}
+#simple-review-options .content .switchline{height:32px;min-height:32px;padding:0 0 9px;display:flex;align-items:center}
+#simple-review-options .content .switchline .circle{display:none}
+#simple-review-options .content .status{margin:0;font-size:12px}
+#simple-review-options .frame-label{margin-right:auto;font-size:13px;font-weight:600}
+#simple-review-options .content .actions{height:68px;padding:14px 0}
+#simple-review-options .content .actions button{font-size:13px}
+#simple-review-options .content .saved{min-height:38px;max-height:38px;overflow:hidden;margin:0;padding:0 0 10px}
+#simple-review-options .content .frame{min-height:498px}
+#simple-review-options .thumb-switch{position:absolute;left:12px;bottom:12px;display:flex;gap:7px;opacity:.5;transition:opacity .15s;z-index:3}
+#simple-review-options .thumb-switch:hover,#simple-review-options .thumb-switch:focus-within{opacity:1}
+#simple-review-options .thumb-switch button{position:relative;width:65px;height:48px;padding:2px;border-radius:6px;background:#fff;border:1px solid #c7c7c7;color:#333;overflow:visible}
+#simple-review-options .thumb-switch button[aria-pressed=true]{border:2px solid #555}
+#simple-review-options .thumb-switch img{width:100%;height:100%;object-fit:contain;border-radius:4px}
+#simple-review-options .thumb-switch .thumb-letter{position:absolute;left:4px;bottom:2px;background:#ffffffe6;border-radius:3px;padding:1px 3px;font-size:10px;line-height:12px}
+#simple-review-options .corner-play{position:absolute;bottom:12px;right:12px;opacity:.5;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+#simple-review-options .corner-play:hover,#simple-review-options .corner-play:focus-within{opacity:1}
+#simple-review-options .corner-play button{border:0;border-radius:8px;padding:10px;margin:0}
+#simple-review-options .heading>.view-toggle{position:static;margin-left:0}
+#simple-review-options .content.pair .thumb-switch{display:none}
+#simple-review-options .content.pair>.corner-play{bottom:auto;top:340px;right:30px}
+#simple-review-options .single .canvas.annotating~.actions[hidden]{display:none!important}
+@media(max-width:600px){#simple-review-options .content .canvas{height:280px}#simple-review-options .content .frame{min-height:418px}#simple-review-options .content.single,#simple-review-options .content.pair{padding:0 8px;gap:7px}#simple-review-options .content .actions{height:85px;flex-direction:column;gap:5px;padding:10px 0}#simple-review-options .content .actions button{padding:5px;font-size:11px}#simple-review-options .thumb-switch{gap:5px;left:7px;bottom:9px}#simple-review-options .thumb-switch button{width:43px;height:34px}#simple-review-options .corner-play{right:7px;bottom:9px}#simple-review-options .corner-play button{padding:7px}#simple-review-options .content.pair>.corner-play{top:264px;right:15px}#simple-review-options .frame-label{font-size:11px}#simple-review-options .content .status{font-size:10px}#simple-review-options .exercise-name{font-size:15px}}
+</style>
+<style>
+#simple-review-options [data-placement=compact-left] .tile{grid-template-columns:48px minmax(0,1fr);grid-template-rows:18px 30px;align-items:end;row-gap:0}
+#simple-review-options [data-placement=compact-left] .tile img{width:48px!important;height:48px!important;min-width:48px;max-width:48px;aspect-ratio:1;object-fit:contain!important;object-position:center;grid-row:1/3;align-self:end;display:block;flex-shrink:0}
+#simple-review-options [data-placement=compact-left] .tile-label{align-self:start;line-height:18px;margin:0}
+#simple-review-options [data-placement=compact-left] .tile-state{height:30px;align-self:end;align-items:flex-end;padding:0 0 3px;gap:15px}
+#simple-review-options .tile-state .tiny-frame{width:24.3px;height:24.3px;min-width:24.3px;font-size:12px}
+#simple-review-options .tile-state .side-mark{width:14px;height:14px;right:-5px;bottom:-3px}
+#simple-review-options .tile-state .side-mark svg{width:10.8px!important;height:10.8px!important}
+#simple-review-options .thumb-switch .viewer-state{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid #e6e6e6;color:#666}
+#simple-review-options .thumb-switch .viewer-state[data-status=approved]{color:#267746;background:#eef8f1}
+#simple-review-options .thumb-switch .viewer-state[data-status=changes]{color:#a65016;background:#fff0e4}
+#simple-review-options .thumb-switch .viewer-state[data-status=updated]{color:#306aab;background:#edf3ff}
+#simple-review-options .thumb-switch .viewer-state svg{position:static;width:11px;height:11px;stroke-width:2;display:block}
+@media(max-width:600px){#simple-review-options [data-placement=compact-left] .tile{grid-template-columns:minmax(0,1fr)}#simple-review-options [data-placement=compact-left] .tile img{display:none}#simple-review-options .thumb-switch .viewer-state{right:2px;bottom:2px;width:13px;height:13px}#simple-review-options .thumb-switch .viewer-state svg{width:9px;height:9px}}
+
+</style>
+<style>
+#simple-review-options .safe-margin-guide{position:absolute;box-sizing:border-box;border:1px dashed #b9bdc3;pointer-events:none;z-index:1}
+#simple-review-options .canvas::after,#simple-review-options .canvas::before{display:none}
+</style>
+<style>
+#simple-review-options .exercise-identity{min-width:0;flex:1}
+#simple-review-options .frame-status-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#simple-review-options .frame-status-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--line);border-radius:20px;font-size:11px;background:var(--paper);color:var(--muted)}
+#simple-review-options .frame-status-pill[aria-pressed=true]{border-color:light-dark(#777,#aaa);background:light-dark(#f1f1f1,#383838);color:light-dark(#222,#eee)}
+#simple-review-options .frame-status-pill svg{width:12px;height:12px}
+#simple-review-options .frame-status-pill[data-status=approved] svg,#simple-review-options .frame-status-pill[data-status=approved] .pill-status{color:light-dark(#287d49,#83cfa1)}
+#simple-review-options .frame-status-pill[data-status=changes] svg,#simple-review-options .frame-status-pill[data-status=changes] .pill-status{color:var(--orange)}
+#simple-review-options .actions .next-approved{background:var(--paper);color:light-dark(#333,#eee);border:1px solid var(--line)}
+#simple-review-options .heading{align-items:flex-start;min-height:90px}
+#simple-review-options .content.single .switchline{visibility:hidden}
+</style>
+<style>
+#simple-review-options [data-placement=compact-left] .tile{height:66px;min-height:66px;grid-template-rows:18px 30px;padding:8px;align-content:start}
+#simple-review-options .frame-status-pill[hidden]{display:none!important}
+#simple-review-options .review-filters{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:0 0 8px;width:100%}
+#simple-review-options .review-filters button{display:inline-flex;align-items:center;gap:3px;padding:5px 4px;border:0;background:transparent;color:var(--muted);font-size:11px;border-radius:5px}
+#simple-review-options .review-filters button[aria-pressed=true]{background:var(--soft);color:light-dark(#222,#eee)}
+#simple-review-options .review-filters svg{width:14px;height:14px}
+#simple-review-options .review-filters [data-filter=approved] svg{color:light-dark(#287d49,#83cfa1)}
+#simple-review-options .review-filters [data-filter=changes] svg{color:var(--orange)}
+#simple-review-options .review-filters [data-filter=unreviewed] svg{color:light-dark(#306aab,#8fb9ea)}
+</style>
+<style>
+#simple-review-options [data-s=unreviewed],#simple-review-options .frame-status-pill[data-status=unreviewed] svg,#simple-review-options .frame-status-pill[data-status=unreviewed] .pill-status,#simple-review-options .review-filters [data-filter=unreviewed] svg{color:var(--orange)}
+#simple-review-options .tiny-frame[data-s=unreviewed],#simple-review-options .viewer-state[data-status=unreviewed]{color:var(--orange);background:var(--orangebg)}
+#simple-review-options .content.single .switchline{display:none;height:0;min-height:0;padding:0}
+#simple-review-options .frame-status-pills[hidden]{display:none}
+#simple-review-options .auto-align-control{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-left:auto}
+#simple-review-options .auto-align-control input{margin:0;accent-color:#888}
+#simple-review-options .heading{min-height:90px;padding-bottom:10px}
+#simple-review-options .is-pair .heading{min-height:58px}
+#simple-review-options .content.pair .switchline{height:32px;min-height:32px;padding-bottom:6px}
+</style>
+<style>
+#simple-review-options .heading,#simple-review-options .is-pair .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:28px 28px;gap:6px 10px;height:82px;min-height:82px;padding:10px 18px;align-items:center;box-sizing:border-box}
+#simple-review-options .exercise-identity{grid-column:1;grid-row:1;overflow:hidden}
+#simple-review-options .exercise-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#simple-review-options .heading .nav{grid-column:2;grid-row:1;margin:0;justify-self:end}
+#simple-review-options .heading>.view-toggle{grid-column:2;grid-row:2;justify-self:end;margin:0}
+#simple-review-options .auto-align-control{grid-column:1;grid-row:2;margin:0;justify-self:start}
+#simple-review-options .heading .frame-status-pills{display:none!important}
+#simple-review-options .content.single .switchline,#simple-review-options .content.pair .switchline{display:flex;visibility:visible;height:32px;min-height:32px;padding:0 0 6px;box-sizing:border-box}
+#simple-review-options .actions .already-approved{visibility:hidden;pointer-events:none}
+#simple-review-options .thumb-switch .viewer-state{width:16px;height:16px;border:1px solid #fff;background:#fff;box-sizing:border-box;right:3px;bottom:3px;padding:0;overflow:hidden}
+#simple-review-options .thumb-switch .viewer-state[data-status=unreviewed]{color:#a75b19;background:#fff4e8}
+#simple-review-options .thumb-switch .viewer-state svg{position:static!important;inset:auto!important;display:block!important;width:11px!important;height:11px!important;min-width:11px;max-width:11px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;fill:none!important;stroke:currentColor;stroke-width:2;box-shadow:none!important;transform:none!important}
+@media(max-width:600px){#simple-review-options .heading,#simple-review-options .is-pair .heading{padding-left:8px;padding-right:8px}}
+</style>
+<style>
+#simple-review-options .mock[data-placement=compact-left] .heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:28px 28px!important;align-content:start!important;align-items:center!important;gap:6px 10px!important;min-height:82px!important;height:82px!important;padding:10px 18px!important;box-sizing:border-box!important;width:100%;min-width:0}
+#simple-review-options .mock[data-placement=compact-left] .heading .exercise-identity{grid-area:1 / 1!important;min-width:0}
+#simple-review-options .mock[data-placement=compact-left] .heading .nav{grid-area:1 / 2!important;justify-self:end!important;margin:0!important}
+#simple-review-options .mock[data-placement=compact-left] .heading .auto-align-control{grid-area:2 / 1!important;justify-self:start!important;margin:0!important}
+#simple-review-options .mock[data-placement=compact-left] .heading>.view-toggle{grid-area:2 / 2!important;justify-self:end!important;position:static!important;margin:0!important}
+#simple-review-options .mock[data-placement=compact-left] .content{min-width:0;width:100%;box-sizing:border-box}
+#simple-review-options .mock[data-placement=compact-left] .window{grid-template-columns:208px minmax(0,1fr);width:100%;min-width:0}
+@media(max-width:600px){#simple-review-options .mock[data-placement=compact-left] .window{grid-template-columns:136px minmax(0,1fr)}#simple-review-options .mock[data-placement=compact-left] .heading{padding:10px 8px!important}}
+</style>
+<style>
+#simple-review-options .mock[data-placement=compact-left] .brandbar,#simple-review-options .mock[data-placement=compact-left] .search-area{padding-left:18px!important;padding-right:18px!important}
+#simple-review-options .mock[data-placement=compact-left] .rail{padding-left:10px!important;padding-right:10px!important;box-sizing:border-box}
+#simple-review-options .mock[data-placement=compact-left] .review-filters{padding-left:8px;box-sizing:border-box}
+#simple-review-options .mock[data-placement=compact-left] .tile{padding-left:8px!important;padding-right:8px!important}
+#simple-review-options .thumb-switch .viewer-state[data-status=approved]{background:#287d49!important;color:#fff!important;border-color:#fff!important}
+#simple-review-options .thumb-switch .viewer-state[data-status=unreviewed]{background:#c27019!important;color:#fff!important;border-color:#fff!important}
+#simple-review-options .thumb-switch .viewer-state>span{position:static!important;font:700 12px/1 Arial,sans-serif!important;color:#fff!important;padding:0!important;background:none!important}
+#simple-review-options .thumb-switch .viewer-state svg{color:inherit!important;stroke:currentColor!important;stroke-width:2.6!important}
+</style>
+<style>
+#simple-review-options .mock[data-placement=compact-left] .note-history{grid-column:2;min-width:0;margin:0 18px 14px;border-top:1px solid var(--line);padding-top:12px}
+#simple-review-options .history-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:10px}
+#simple-review-options .history-count{font-size:11px;font-weight:400;color:var(--muted);margin-left:5px}
+#simple-review-options .history-list{height:144px;overflow-y:auto;scrollbar-width:thin;padding-right:5px}
+#simple-review-options .history-entry{padding:10px 0;border-bottom:1px solid var(--line)}
+#simple-review-options .history-entry:first-child{padding-top:0}
+#simple-review-options .history-entry:last-child{border-bottom:0}
+#simple-review-options .history-meta{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+#simple-review-options .note-avatar{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:light-dark(#555,#ccc);font-size:11px}
+#simple-review-options .note-frame{margin-left:auto;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);font-size:11px}
+#simple-review-options .history-text{margin:7px 0 0 29px;font-size:13px;line-height:1.5;color:light-dark(#333,#e4e4e4);white-space:pre-wrap;overflow-wrap:anywhere}
+#simple-review-options .history-region{display:block;margin:6px 0 0 29px;font-size:11px;color:var(--muted)}
+#simple-review-options .history-empty{padding:20px 0;color:var(--muted);font-size:12px}
+#simple-review-options .content .saved{display:none!important}
+@media(max-width:600px){#simple-review-options .mock[data-placement=compact-left] .note-history{margin-left:8px;margin-right:8px}}
+</style>
+<style>
+#simple-review-options .candidate-mode{margin-left:auto;padding:4px 8px;font-size:11px;background:var(--soft);border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+#simple-review-options .candidate-strip{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:center;gap:7px;z-index:3}
+#simple-review-options .candidate-strip button{position:relative;width:70px;height:52px;padding:0;border:2px solid #ddd;border-radius:6px;background:#fff;overflow:hidden}
+#simple-review-options .candidate-strip button[aria-pressed=true]{border-color:#cf872c}
+#simple-review-options .candidate-strip img{display:block;width:100%;height:100%;object-fit:contain}
+#simple-review-options .candidate-strip span{position:absolute;bottom:2px;left:3px;background:#fff;color:#333;border-radius:3px;padding:0 3px;font-size:11px}
+#simple-review-options .generation-inputs{font-size:12px}
+#simple-review-options .generation-inputs summary{cursor:pointer;font-weight:500;padding:4px 0 10px}
+#simple-review-options .candidate-reference{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px}
+#simple-review-options .candidate-reference img{width:145px;max-width:50%;border-radius:5px;background:white}
+#simple-review-options .generation-inputs pre{font:12px/1.55 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:10px;border-radius:7px;max-height:220px;overflow:auto}
+#simple-review-options .candidate-feedback{margin-top:10px;min-height:65px;padding:10px;border:1px solid var(--line);border-radius:7px;font-size:13px}
+#simple-review-options .candidate-send{padding:7px 10px;margin:8px 0;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+#simple-review-options .candidate-hint{font-size:11px;color:var(--muted);margin-bottom:6px}
+@media(max-width:600px){#simple-review-options .candidate-strip{gap:4px;left:6px;right:6px}#simple-review-options .candidate-strip button{width:46px;height:38px}#simple-review-options .candidate-mode{font-size:10px;padding:4px}}
+
+</style>
+<style>#simple-review-options .mock[data-placement=compact-left] .rail{max-height:660px;overflow-y:auto;scrollbar-width:thin;align-self:start}</style><style>
+#simple-review-options .mock[data-placement=compact-left]{min-height:0!important;margin:6px auto!important}
+#simple-review-options .mock[data-placement=compact-left] .brandbar{padding-top:7px!important;padding-bottom:7px!important;min-height:36px;gap:8px}
+#simple-review-options .mock[data-placement=compact-left] .search-area{padding-top:7px!important;padding-bottom:7px!important}
+#simple-review-options .search-box input{padding-top:7px!important;padding-bottom:7px!important;height:32px!important}
+#simple-review-options .mock[data-placement=compact-left] .heading{height:58px!important;min-height:58px!important;grid-template-rows:23px 23px!important;gap:2px 8px!important;padding-top:5px!important;padding-bottom:5px!important}
+#simple-review-options .mock[data-placement=compact-left] .exercise-name{font-size:16px!important;line-height:22px}
+#simple-review-options .mock[data-placement=compact-left] .heading .view-toggle button{padding:4px 7px!important}
+#simple-review-options .mock[data-placement=compact-left] .content .switchline{height:27px!important;min-height:27px!important;padding-bottom:4px!important}
+#simple-review-options .mock[data-placement=compact-left] .frame-status-pill{padding:3px 7px!important}
+#simple-review-options .mock[data-placement=compact-left] .content .canvas{height:226px!important;min-height:0!important}
+#simple-review-options .mock[data-placement=compact-left] .content .frame{height:auto!important;min-height:0!important}
+#simple-review-options .mock[data-placement=compact-left] .content .actions{height:44px!important;padding:6px 0!important;flex-direction:row!important;gap:7px}
+#simple-review-options .mock[data-placement=compact-left] .content .actions button{padding:6px 8px!important;font-size:12px!important;min-height:30px}
+#simple-review-options .mock[data-placement=compact-left] .rail{height:355px!important;max-height:355px!important;gap:3px!important;padding-bottom:4px!important;overflow-y:auto}
+#simple-review-options .mock[data-placement=compact-left] .tile{height:58px!important;min-height:58px!important;grid-template-rows:18px 30px!important;padding-top:4px!important;padding-bottom:4px!important;flex-shrink:0}
+#simple-review-options .mock[data-placement=compact-left] .review-filters{padding-bottom:3px!important;flex-shrink:0}
+#simple-review-options .mock[data-placement=compact-left] .note-history{padding-top:6px;margin-top:0;margin-bottom:6px}
+#simple-review-options .mock[data-placement=compact-left] .history-heading{margin-bottom:0;font-size:12px}
+#simple-review-options .history-toggle{padding:3px 0;border:0;border-radius:0;font-size:12px;justify-content:flex-start}
+#simple-review-options .note-history .history-list{display:none;height:100px;margin-top:8px}
+#simple-review-options .note-history.notes-open .history-list{display:block}
+#simple-review-options .mock[data-placement=compact-left] .bottom{padding-top:6px;padding-bottom:6px}
+#simple-review-options .thumb-switch{bottom:6px;left:6px;gap:5px}
+#simple-review-options .thumb-switch button{width:48px;height:36px}
+#simple-review-options .corner-play{bottom:6px;right:6px}
+#simple-review-options .corner-play button{padding:7px}
+#simple-review-options .focus-overlay{padding:10px 12px}
+#simple-review-options .focus-dialog{max-width:560px}
+#simple-review-options .focus-dialog header{padding:9px 12px}
+#simple-review-options .focus-dialog h2{font-size:16px}
+#simple-review-options .focus-body{padding:10px 12px}
+#simple-review-options .focus-canvas{height:220px;aspect-ratio:auto}
+#simple-review-options .focus-strip{gap:6px;margin:8px auto;max-width:340px}
+#simple-review-options .focus-thumb img{height:43px;aspect-ratio:auto}
+#simple-review-options .focus-thumb span{padding:2px 5px}
+#simple-review-options .focus-dialog details{padding-top:7px}
+#simple-review-options .focus-actions{margin-top:10px}
+#simple-review-options .focus-actions button{padding:7px 10px;font-size:12px}
+#simple-review-options .focus-message{margin-top:6px}
+#simple-review-options .focus-dialog .focus-prompt{height:96px;max-height:96px;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:6px 0 0}
+#simple-review-options .focus-dialog .focus-reference{margin:7px 0}
+#simple-review-options .focus-dialog .focus-reference span{display:none}
+#simple-review-options .focus-dialog .focus-reference img{width:110px}
+#simple-review-options .mock .focus-dialog .focus-canvas{width:100%!important;height:220px!important;aspect-ratio:auto!important;margin:0 auto!important}
+#simple-review-options .mock .focus-dialog .focus-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:none!important;gap:8px!important;margin:8px 0!important}
+#simple-review-options .mock .focus-dialog .focus-thumb{position:relative!important;display:block!important;width:100%!important;min-width:0!important;height:58px!important;padding:0!important;overflow:hidden!important}
+#simple-review-options .mock .focus-dialog .focus-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:auto!important;margin:0!important}
+#simple-review-options .mock .focus-dialog .focus-thumb span{position:absolute!important;top:3px!important;left:4px!important;padding:1px 4px!important;border-radius:3px;background:#f3f3f3;color:#333;font-size:11px!important;line-height:15px!important}
+#simple-review-options .history-preview{width:100%;height:220px;object-fit:contain;background:white;border-radius:6px}
+#simple-review-options .version-list{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px}
+#simple-review-options .version-entry{display:flex!important;flex-direction:column;flex:0 0 86px;padding:4px!important;border:2px solid var(--line)!important;border-radius:6px;gap:3px}
+#simple-review-options .version-entry[aria-pressed=true],#simple-review-options .mock .focus-dialog .focus-thumb[aria-pressed=true]{border:3px solid var(--ink)!important;background:var(--soft)!important}
+#simple-review-options .version-entry img{width:74px;height:48px;object-fit:contain;background:white}
+#simple-review-options .version-entry strong{min-height:15px;color:var(--green);font-size:11px}
+#simple-review-options .history-open{padding:3px 6px!important;font-size:11px!important;margin-left:auto}
+#simple-review-options .version-details{padding:8px 0 12px;color:var(--ink);font-size:12px}
+#simple-review-options .version-details p{margin:0 0 5px}
+#simple-review-options .version-details p:first-child{color:var(--muted)}
+#simple-review-options .mock .clean-picker{width:min(100%,520px)!important;max-width:520px!important;box-sizing:border-box}
+#simple-review-options .mock .clean-picker header{display:flex;gap:10px;padding:12px 14px!important;align-items:center}
+#simple-review-options .mock .clean-picker header h2{font-size:14px!important;white-space:nowrap}
+#simple-review-options .mock .clean-picker header select{margin-left:auto;height:32px;max-width:180px;padding:5px 28px 5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);font:inherit;font-size:12px}
+#simple-review-options .mock .clean-picker header button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent}
+#simple-review-options .mock .clean-picker .focus-body{padding:12px!important}
+#simple-review-options .mock .clean-picker .history-preview{height:240px;display:block;width:100%;object-fit:contain}
+#simple-review-options .mock .clean-picker .focus-strip{margin:10px 0 0!important}
+#simple-review-options .mock .clean-picker footer{display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+#simple-review-options .mock .clean-picker footer button{min-width:122px;min-height:34px;padding:7px 14px;background:var(--ink);color:var(--paper);border:0;border-radius:7px;font-size:12px}
+#simple-review-options .mock .clean-picker footer button:disabled{opacity:.35}
+@media(max-width:500px){#simple-review-options .mock .clean-picker .history-preview{height:200px}}
+#simple-review-options .mock[data-placement=compact-left] .content .actions .generate-new{background:var(--soft);color:var(--ink);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:1}
+#simple-review-options .generate-new svg{width:14px;height:14px;flex-shrink:0}
+#simple-review-options .pair-review-hint{display:none!important}
+@media(max-width:600px){#simple-review-options .mock[data-placement=compact-left] .window{grid-template-columns:116px minmax(0,1fr)}#simple-review-options .mock[data-placement=compact-left] .content .canvas{height:210px!important}#simple-review-options .mock[data-placement=compact-left] .rail{height:339px!important;max-height:339px!important}#simple-review-options .mock[data-placement=compact-left] .content .actions button{font-size:11px!important;padding:5px!important}#simple-review-options .thumb-switch button{width:37px;height:29px}}
+
+</style>
+</template>
+<template id="review-frame-template"><div class="frame"><div class="switchline"></div><div class="canvas"><img alt=""><div class="empty" hidden><i data-lucide="image-off" aria-hidden="true"></i><span>Image unavailable</span></div></div><div class="actions"><button class="no cursor-interaction"><i data-lucide="message-square" aria-hidden="true"></i><span>Add note</span></button><button class="yes cursor-interaction"><i data-lucide="check" aria-hidden="true"></i><span>Approve</span></button></div><div class="saved" hidden></div><form class="reason" hidden><textarea aria-label="Reason for changes" placeholder="What needs to change?" required></textarea><div class="reason-foot"><button type="button" class="cancel cursor-interaction">Cancel</button><button class="no cursor-interaction" type="submit">Save</button></div></form></div><style>#simple-review-options .mock[data-placement=compact-left] .rail{max-height:660px;overflow-y:auto;scrollbar-width:thin;align-self:start}</style></template>
+<style>
+#simple-review-options .content{min-width:0;width:100%}
+#simple-review-options .content.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#simple-review-options .content .frame{min-width:0;width:100%}
+#simple-review-options .content .canvas{width:100%;min-width:0;aspect-ratio:auto!important}
+#simple-review-options .content .canvas>img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;display:block}
+#simple-review-options .thumb-switch,#simple-review-options .thumb-switch:hover,#simple-review-options .thumb-switch:focus-within{opacity:1}
+#simple-review-options .thumb-switch button{opacity:.5;transition:opacity .15s}
+#simple-review-options .thumb-switch button:hover,#simple-review-options .thumb-switch button:focus-visible{opacity:1}
+#simple-review-options .content.pair .actions button{min-width:0;white-space:normal}
+</style>
+<template id="focused-options-modal">
+<div class="focus-overlay"><section class="focus-dialog" role="dialog" aria-modal="true" aria-label="Review generated pose options">
+<header><div><small>Pose options · Image A</small><h2 class="focus-title">90/90 Stretch</h2></div><button class="focus-close cursor-interaction" aria-label="Close options and return to library"><i data-lucide="x" aria-hidden="true"></i></button></header>
+<div class="focus-body"><div class="focus-canvas"><img class="focus-hero" alt=""><span class="focus-tag">Option A</span></div><div class="focus-strip" aria-label="Options A through D"></div>
+<details><summary class="cursor-interaction">Inputs &amp; prompt</summary><div class="focus-reference"><img alt="Approved four-angle mannequin reference"></div><pre class="focus-prompt"></pre></details>
+<textarea class="focus-note" aria-label="Feedback on this option" placeholder="What would you change?" hidden></textarea>
+<div class="focus-actions"><button class="focus-feedback cursor-interaction">Give feedback</button><button class="focus-choose cursor-interaction">Choose option A</button></div><div class="focus-message" aria-live="polite">Choosing an option does not approve the pair.</div></div>
+</section></div></template>
+<style>
+#simple-review-options .mock{position:relative}
+#simple-review-options .focus-overlay{position:absolute;inset:0;z-index:20;background:light-dark(#0005,#0009);padding:28px 18px;border-radius:14px;overflow:auto}
+#simple-review-options .focus-dialog{max-width:620px;margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 60px #0004;overflow:hidden}
+#simple-review-options .focus-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+#simple-review-options .focus-dialog h2{font-size:19px;font-weight:500;margin:2px 0 0}
+#simple-review-options .focus-dialog small{font-size:11px;color:var(--muted)}
+#simple-review-options .focus-close{padding:7px;border:0}
+#simple-review-options .focus-body{padding:16px 18px}
+#simple-review-options .focus-canvas{position:relative;aspect-ratio:3/2;background:white;overflow:hidden;border-radius:7px}
+#simple-review-options .focus-hero{display:block;width:100%;height:100%;object-fit:contain}
+#simple-review-options .focus-tag{position:absolute;top:10px;left:10px;background:#f3f3f3;color:#333;border-radius:4px;padding:3px 7px;font-size:11px}
+#simple-review-options .focus-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+#simple-review-options .focus-thumb{padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft);text-align:left}
+#simple-review-options .focus-thumb[aria-pressed=true]{border-color:light-dark(#333,#ddd)}
+#simple-review-options .focus-thumb img{width:100%;aspect-ratio:3/2;object-fit:contain;display:block;background:white}
+#simple-review-options .focus-thumb span{display:block;padding:4px 7px;font-size:11px}
+#simple-review-options .focus-dialog details{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
+#simple-review-options .focus-reference{display:flex;align-items:center;gap:12px;margin:12px 0}
+#simple-review-options .focus-reference img{width:150px;max-width:45%;border-radius:5px;background:white}
+#simple-review-options .focus-prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 Arial,sans-serif;color:light-dark(#333,#ddd);padding:10px;border-radius:6px;background:var(--soft);max-height:200px;overflow:auto}
+#simple-review-options .focus-note{width:100%;min-height:70px;resize:vertical;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:7px;font-size:14px}
+#simple-review-options .focus-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+#simple-review-options .focus-actions button{padding:10px 14px;font-size:13px}
+#simple-review-options .focus-choose{background:var(--greenbg);color:var(--green);border-color:transparent}
+#simple-review-options .focus-message{font-size:11px;color:var(--muted);min-height:16px;margin-top:10px}
+@media(max-width:600px){#simple-review-options .focus-overlay{padding:12px 6px}#simple-review-options .focus-body{padding:12px}#simple-review-options .focus-strip{gap:6px}#simple-review-options .focus-dialog header{padding:12px}}
+</style>
+
+</div><style>
+#simple-review-options .history-entry.note-hover{background:var(--soft);border-radius:5px}
+#simple-review-options .saved-region .corner{opacity:0;display:block;touch-action:none}
+#simple-review-options .saved-region:hover .corner,#simple-review-options .saved-region:focus-within .corner{opacity:1}
+#simple-review-options .mock[data-placement=compact-left] .tile-label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;width:100%;max-width:100%;height:18px;line-height:18px}
+</style><style>
+#simple-review-options .history-preview-wrap{height:240px;position:relative;overflow:hidden;background:white;border-radius:6px}
+#simple-review-options .history-preview-wrap>.history-preview{height:100%!important}
+#simple-review-options .mock .clean-picker footer .option-feedback{margin-right:auto;background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:500px){#simple-review-options .history-preview-wrap{height:200px}}
+@media(max-width:600px){#simple-review-options .content.pair .actions button span{display:none}#simple-review-options .content.pair .actions button{min-width:0;padding:6px!important;flex:1}#simple-review-options .content.pair .actions button svg{width:16px;height:16px;flex-shrink:0}}
+</style>

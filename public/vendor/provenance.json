@@ -1,0 +1,8 @@
+{
+  "source": "Carlos_5/src",
+  "sha256": {
+    "brush.js": "ac993d34724273ca36bb7f77e8ad040ed44174ae22a96db6e2c6060a3e94c04c",
+    "brush-stencil.js": "2f4bfd8c7756f2a00cb777a531edf994cab93240c113b328e2674174c962f438"
+  },
+  "note": "Engine and stencil copied unchanged; adapter isolates original presets and shape math."
+}
