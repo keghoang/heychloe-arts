@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';import assert from 'node:assert/strict';import http from 'node:http';
 const data=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const business=(await fs.readFile(new URL('../lib/dashboard/business.js',import.meta.url),'utf8')).replace("import catalog from './catalog.json';",'const catalog=[];');
-let source=await fs.readFile(new URL('../lib/dashboard/server.js',import.meta.url),'utf8');source=source.replace("'./business.js'",JSON.stringify(data(business))).replace("import html from './interface.js';","const html='test';");for(const name of ['agent-mcp','margin-check','review-ui','team-access','team-page'])source=source.replace("'./"+name+".js'",JSON.stringify(new URL('../lib/dashboard/'+name+'.js',import.meta.url).href));
+let source=await fs.readFile(new URL('../lib/dashboard/server.js',import.meta.url),'utf8');source=source.replace("'./business.js'",JSON.stringify(data(business))).replace("import html from './interface.js';","const html='test';");for(const name of ['agent-mcp','margin-check','review-ui','team-access','team-page','equipment'])source=source.replace("'./"+name+".js'",JSON.stringify(new URL('../lib/dashboard/'+name+'.js',import.meta.url).href));
 const {dashboard}=await import(data(source));
 const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX1cAAAAASUVORK5CYII=';
 const a={id:'ab-wheel-rollout',name:'Ab Wheel Rollout',files:['1.png','2.png'],current_version:'v001',versions:{v001:{version:'v001',files:{'1.png':'a','2.png':'b'},images:{'1.png':{fileId:'a'},'2.png':{fileId:'b'}}}},frame_properties:{'1.png':{action_description:'Kneeling start'},'2.png':{action_description:'Extend torso, knees planted'}}};

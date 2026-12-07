@@ -12,7 +12,7 @@ const data=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const business=(await fs.readFile(new URL('../lib/dashboard/business.js',import.meta.url),'utf8')).replace("import catalog from './catalog.json';",'const catalog=[];');
 let source=await fs.readFile(new URL('../lib/dashboard/server.js',import.meta.url),'utf8');
 source=source.replace("'./business.js'",JSON.stringify(data(business)));
-for(const name of ['interface','agent-mcp','margin-check','review-ui','team-access','team-page'])source=source.replace("'./"+name+".js'",sourceURL(name));
+for(const name of ['interface','agent-mcp','margin-check','review-ui','team-access','team-page','equipment'])source=source.replace("'./"+name+".js'",sourceURL(name));
 const {dashboard}=await import(data(source));
 async function request(path,{email,body,method=body?'POST':'GET',origin}={}){
  const response=await dashboard(new Request('https://test.example'+path,{method,headers:{...(email?headers(email):{'Content-Type':'application/json'}),...(origin?{Origin:origin}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
