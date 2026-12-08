@@ -2,6 +2,8 @@ import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {equipmentApi} from '../lib/dashboard/equipment.js';
+import {agentMcp} from '../lib/dashboard/agent-mcp.js';
+import {equipmentUri,equipmentResource} from '../lib/dashboard/review-mcp.js';
 const sqlite=new DatabaseSync(':memory:');sqlite.exec("CREATE TABLE records(area TEXT,id TEXT,value TEXT,PRIMARY KEY(area,id));CREATE TABLE state(id TEXT PRIMARY KEY,revision INTEGER);INSERT INTO state VALUES('library',0);CREATE TABLE write_guard(id TEXT,valid INTEGER CHECK(valid=1));");
 const DB={withSession(){return this;},prepare(sql){const stmt=sqlite.prepare(sql);return {args:[],bind(...args){this.args=args;return this;},async first(){return stmt.get(...this.args)||null;},async all(){return {results:stmt.all(...this.args)};},async run(){return stmt.run(...this.args);},exec(){return stmt.run(...this.args);}};},async batch(statements){sqlite.exec('BEGIN');try{const results=statements.map(s=>s.exec());sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
 const objects=new Map();const env={DB,TEAM_BOOTSTRAP_ADMINS:'admin@example.com',BUCKET:{async put(key,bytes){objects.set(key,Buffer.from(bytes));}}};
@@ -38,4 +40,14 @@ assert.deepEqual((await call()).data.equipment[0].custom_metadata,{finish:'steel
 assert.equal((await call({action:'save-record',area:'equipment',record,expected:updated.revision})).status,409);
 assert(sqlite.prepare("SELECT count(*) AS n FROM records WHERE area='history'").get().n>=4);
 console.log('Equipment passed: real SQLite persistence, roles, reimport preservation, revisions, invalid options/tags, unapproval, origin and audit history.');
+const mcp=async(method,params)=>{const response=await agentMcp(new Request('https://test.example/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':'reviewer','oai-authenticated-user-email':'review@example.com'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),env,equipmentApi);return (await response.json()).result;};
+const listing=await mcp('tools/list');const opener=listing.tools.find(t=>t.name==='open_equipment_review');assert.equal(opener._meta['openai/outputTemplate'],equipmentUri);
+assert((await mcp('resources/list')).resources.some(r=>r.uri===equipmentUri));
+const resource=(await mcp('resources/read',{uri:equipmentUri})).contents[0];assert.equal(resource.mimeType,'text/html;profile=mcp-app');assert(!resource.text.includes('sendFollowUpMessage'));assert(!resource.text.includes('__EQUIPMENT_ORIGIN__'));assert(resource.text.includes('review_equipment_reference'));
+const opened=await mcp('tools/call',{name:'open_equipment_review',arguments:{equipment_id:'barbell'}});assert.equal(opened.structuredContent.equipment_id,'barbell');assert(!opened.isError);
+const current=opened.structuredContent.equipment.find(e=>e.id==='barbell');
+const approved=await mcp('tools/call',{name:'review_equipment_reference',arguments:{id:'barbell',expected:current.revision,option_id:'ref2'}});assert(!approved.isError);assert.equal(approved.structuredContent.records[0].value.selected_option_id,'ref2');
+const note=await mcp('tools/call',{name:'save_equipment_note',arguments:{id:'barbell',expected:current.revision+1,note:'Keep this reference'}});assert(!note.isError);
+const reopened=await mcp('tools/call',{name:'open_equipment_review',arguments:{}});assert.equal(reopened.structuredContent.equipment[0].note,'Keep this reference');assert.equal(reopened.structuredContent.equipment[0].selected_option_id,'ref2');
+console.log('Equipment MCP card passed: resource, direct reviewer approval/note saves, readback and no chat handoff.');
 if(process.argv[2]){const seed=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));for(let i=0;i<seed.records.length;i+=25){const r=await call({action:'import',records:seed.records.slice(i,i+25)});assert.equal(r.status,200,JSON.stringify(r));}for(const r of seed.records)assert(sqlite.prepare('SELECT value FROM records WHERE area=? AND id=?').get(r.area,r.value.id));console.log('Verified complete import artifact: '+seed.records.length+' records persisted.');}

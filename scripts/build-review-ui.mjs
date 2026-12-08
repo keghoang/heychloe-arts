@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import './build-equipment-ui.mjs';
 import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import * as icons from 'lucide-react';
 const root=new URL('../',import.meta.url);
 const template=await fs.readFile(new URL('lib/dashboard/review-template.html',root),'utf8');
